@@ -5,6 +5,7 @@ import { begin, report, takeStep, undo } from '../run/rehearsal.mjs';
 import { instructionPacket, readDesign, writeDesign } from '../packet/files.mjs';
 import { canvasPoint, drawCanvas } from './canvas.mjs';
 import { drawFields, optionList } from './forms.mjs';
+import { showMirror } from './mirror.mjs';
 import { showShop } from './shop.mjs';
 import { drawPlan, drawRun } from './review.mjs';
 
@@ -90,6 +91,7 @@ function render() {
   $('download').disabled = !design.joints.length || !plan.solved;
   $('new-part').disabled = design.parts.length >= limits.parts;
   $('new-joint').disabled = design.parts.length < 2 || design.joints.length >= limits.joints;
+  $('mirror').disabled = !design.parts.length;
   renderFields();
   drawPlan($('plan'), $('plan-badge'), design, plan);
   renderRun();
@@ -152,6 +154,7 @@ $('import').onchange = async event => {
   }
 };
 $('shop').onclick = () => showShop($('shop-desk'), design);
+$('mirror').onclick = () => showMirror($('mirror-desk'), design, tell);
 $('save').onclick = () => download(writeDesign(design), 'joineryplan.json', 'application/json');
 $('download').onclick = () => {
   try {

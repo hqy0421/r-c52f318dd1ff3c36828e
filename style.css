@@ -202,6 +202,16 @@ summary { cursor: pointer; }
 .shop-empty {
   color: #586557;
 }
+.mirror-list {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+.mirror-list label {
+  display: flex;
+  gap: 7px;
+  align-items: baseline;
+}
 .shop-plot {
   display: grid;
   align-items: center;
